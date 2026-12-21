@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Controle Financeiro 2027 — Organize seu dinheiro por R$ 14,97</title>
+<meta name="description" content="Aplicativo de controle financeiro pessoal para 2027: rendas, gastos, investimentos com projeção, metas e resumo no WhatsApp. Pagamento único de R$ 14,97 via Pix, sem mensalidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#060a1d; --bg2:#0a1030; --card:#101736; --card2:#151e47;
+  --line:rgba(148,163,255,.18); --text:#f2f4ff; --muted:#aab3d9; --muted2:#7e88b5;
+  --blue:#2f7bff; --violet:#7c3aed; --cyan:#22d3ee; --green:#2ee6a8; --red:#fb7185; --amber:#fbbf24;
+  --grad:linear-gradient(120deg,#2f7bff,#7c3aed 60%,#c026d3);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:
+  radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.35),transparent 60%),
+  radial-gradient(800px 480px at -10% 10%,rgba(47,123,255,.30),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+  color:var(--text);min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.sora{font-family:Sora,Manrope,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.view{display:none}.view.on{display:block}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(6,10,29,.78);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;font-size:15px;margin-right:auto}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:17px;flex:none}
+.brand small{display:block;font-family:Manrope,sans-serif;font-weight:600;color:var(--muted);font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 20px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-weight:800;text-decoration:none;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--grad);border:none;color:#fff;box-shadow:0 10px 30px rgba(99,70,255,.45)}
+.btn-primary:hover{background:var(--grad);filter:brightness(1.1)}
+.btn-green{background:linear-gradient(120deg,#0ea968,#12c98a);border:none;color:#04150d}
+.btn-ghost{min-height:40px;padding:8px 14px;font-size:13px;border-radius:11px}
+.btn-danger{color:var(--red)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* hero */
+.hero{padding:44px 0 30px;display:grid;gap:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(47,123,255,.14);border:1px solid rgba(47,123,255,.4);color:#bcd6ff;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(32px,6.2vw,56px);line-height:1.06;margin:18px 0 14px;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(95deg,#5ea2ff,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:clamp(16px,2.4vw,19px);line-height:1.55;margin:0 0 22px;max-width:560px}
+.price-line{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.price{font-family:Sora,sans-serif;font-size:44px;font-weight:800}
+.price small{font-size:15px;color:var(--muted);font-family:Manrope,sans-serif;font-weight:700}
+.pill{display:inline-block;background:rgba(46,230,168,.14);border:1px solid rgba(46,230,168,.45);color:#8ff5cf;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{min-height:54px;padding:14px 26px;font-size:16.5px;border-radius:16px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:13.5px;font-weight:700}
+.trust span::before{content:"✓ ";color:var(--green);font-weight:800}
+/* phone mock */
+.phone{justify-self:center;width:min(320px,88vw);background:#0b1233;border:1px solid var(--line);border-radius:36px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.03);transform:rotate(1.2deg)}
+.phone .notch{width:96px;height:6px;border-radius:99px;background:rgba(255,255,255,.18);margin:2px auto 16px}
+.phone h3{margin:0 0 2px;font-size:15px}
+.phone .sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+.saldo-card{background:var(--grad);border-radius:18px;padding:16px;margin-bottom:12px}
+.saldo-card small{opacity:.85;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.saldo-card .v{font-family:Sora,sans-serif;font-size:27px;font-weight:800;margin:3px 0}
+.saldo-card .row{display:flex;gap:14px;font-size:12px;font-weight:700;opacity:.95}
+.mini-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px;font-size:13px;font-weight:700}
+.mini-row small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.dot{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:16px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:74px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:4px}
+.bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#5ea2ff,#7c3aed);display:block}
+/* sections */
+section.block{padding:38px 0}
+section.block h2{font-size:clamp(25px,4.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
+section.block .sub{color:var(--muted);line-height:1.55;margin:0 0 26px;max-width:640px}
+.grid{display:grid;gap:16px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.4);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:17.5px}
+.card p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .n{counter-increment:step;width:42px;height:42px;flex:none;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:18px}
+.step h3{margin:4px 0 6px;font-size:16.5px}
+.step p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
+.offer{display:grid;gap:22px;background:linear-gradient(160deg,rgba(47,123,255,.16),rgba(124,58,237,.16));border:1px solid rgba(167,139,250,.45);border-radius:24px;padding:28px}
+.offer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.offer li{font-weight:700;font-size:15px}
+.offer li::before{content:"✓ ";color:var(--green);font-weight:800}
+.offer .big-price{font-family:Sora,sans-serif;font-size:52px;font-weight:800;line-height:1}
+.guarantee{display:flex;gap:16px;align-items:flex-start}
+.guarantee .shield{font-size:40px;flex:none}
+details.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+details.faq summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;display:flex;align-items:center}
+details.faq p{color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:14.5px}
+.contact-row{display:flex;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted2);font-size:13px;line-height:1.6}
+footer .adm-link{background:none;border:none;color:var(--muted2);font-size:13px;min-height:36px;padding:6px 4px;text-decoration:underline}
+/* forms / generic app */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px}
+.field small{color:var(--muted);display:block;margin-top:5px;line-height:1.45}
+input[type=text],input[type=tel],input[type=number],input[type=password],input[type=email],input[type=url],select,textarea{width:100%;min-height:48px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:15.5px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,123,255,.25)}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;margin-bottom:16px}
+.notice.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);color:#fde68a}
+.notice.info{background:rgba(47,123,255,.12);border:1px solid rgba(47,123,255,.45);color:#c7ddff}
+.notice.ok{background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.45);color:#a7f3d0}
+.notice.err{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.5);color:#fecdd3}
+.page-head{padding:30px 0 8px}
+.page-head h2{font-size:clamp(26px,5vw,38px);margin:0 0 8px}
+.page-head p{color:var(--muted);line-height:1.55;margin:0;max-width:620px}
+.pix-box{text-align:center}
+#qr{display:grid;place-items:center;margin:16px auto;background:#fff;padding:14px;border-radius:16px;width:fit-content;min-height:60px}
+#qr img,#qr canvas{display:block}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-size:13px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;line-height:1.5}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv b{text-align:right;word-break:break-all}
+.kv span{color:var(--muted);font-weight:700;flex:none}
+/* app */
+.app-shell{padding-top:18px;padding-bottom:110px}
+.months{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:800;font-size:13.5px;color:var(--muted)}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat small{color:var(--muted);font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-family:Sora,sans-serif;font-size:clamp(19px,4.6vw,26px);font-weight:800;margin-top:4px}
+.stat.hero-stat{grid-column:1/-1;background:var(--grad);border:none}
+.stat.hero-stat small{color:rgba(255,255,255,.85)}
+.stat.hero-stat .v{font-size:clamp(30px,7vw,42px)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.panel h3{margin:0 0 14px;font-size:17px}
+.panel h3 .hint{color:var(--muted);font-family:Manrope,sans-serif;font-weight:600;font-size:12.5px;display:block;margin-top:3px}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .info{flex:1;min-width:0}
+.item .info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .info small{color:var(--muted);font-size:12.5px}
+.item .amt{font-weight:800;font-size:15px;white-space:nowrap}
+.icon-btn{width:40px;height:40px;flex:none;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:16px;display:grid;place-items:center}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;line-height:1.55;font-size:14.5px}
+.progress{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#2ee6a8);border-radius:99px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .pair{display:flex;align-items:flex-end;gap:3px;height:118px;width:100%;justify-content:center}
+.chart .bar{width:min(14px,42%);border-radius:4px 4px 0 0;min-height:2px}
+.chart .bar.in{background:linear-gradient(180deg,#2ee6a8,#0ea968)}
+.chart .bar.out{background:linear-gradient(180deg,#fb7185,#e11d48)}
+.chart .bar.inv{background:linear-gradient(180deg,#5ea2ff,#7c3aed)}
+.chart label{font-size:10.5px;color:var(--muted);font-weight:800}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:10px;flex-wrap:wrap}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13.5px;font-weight:700}
+.cat-row .name{width:118px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-row .track{flex:1;height:11px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.cat-row .track i{display:block;height:100%;background:linear-gradient(90deg,#fb7185,#f59e0b)}
+.cat-row .val{flex:none;color:var(--muted)}
+.check-line{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;min-height:44px;cursor:pointer}
+.check-line input{width:22px;height:22px;accent-color:var(--violet);flex:none}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,11,32,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bottom-nav button{background:none;border:none;color:var(--muted);font-weight:800;font-size:11.5px;padding:9px 2px 8px;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom-nav button .ic{font-size:20px;line-height:1}
+.bottom-nav button.on{color:#fff}
+.bottom-nav button.on .ic{filter:drop-shadow(0 0 8px rgba(124,58,237,.9))}
+.tabview{display:none}.tabview.on{display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#17235c;border:1px solid rgba(167,139,250,.6);color:#fff;font-weight:800;font-size:14px;padding:13px 20px;border-radius:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.copy-block{position:relative;margin-bottom:14px}
+.copy-block textarea{padding-right:14px}
+.script-card h3{margin-bottom:6px}
+.script-card p.desc{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.code-big{font-family:Sora,sans-serif;font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:.04em;text-align:center;background:rgba(0,0,0,.35);border:1px dashed rgba(167,139,250,.7);border-radius:16px;padding:18px 10px;margin:14px 0}
+@media(min-width:860px){
+  .hero{grid-template-columns:1.15fr .85fr;align-items:center;padding:64px 0 44px}
+  .grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols2{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .offer{grid-template-columns:1.1fr .9fr;align-items:center}
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .stat.hero-stat{grid-column:span 2}
+}
+@media(max-width:560px){.brand{font-size:13.5px}.brand .mark{width:30px;height:30px}.topbar .btn{white-space:nowrap;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="mark">💰</span><span>Controle Financeiro 2027<small>Synapse Automação</small></span></div>
+    <button class="btn btn-ghost" id="navActivateBtn" type="button">Já comprei</button>
+    <button class="btn btn-ghost btn-primary" id="navBuyBtn" type="button">Quero o meu</button>
+  </div>
+</header>
+
+<!-- ============ PÁGINA DE VENDAS ============ -->
+<main class="view" id="view-sales">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">📅 Feito para o seu 2027 inteiro</span>
+        <h1>Chega de não saber <span class="grad">para onde seu dinheiro foi.</span></h1>
+        <p class="lead">Um aplicativo simples, direto no seu celular, para cadastrar suas rendas, controlar seus gastos, acompanhar seus investimentos e enxergar o saldo de cada mês de 2027 — sem planilha complicada e sem mensalidade.</p>
+        <div class="price-line">
+          <span class="price">R$ 14,97</span>
+          <span class="pill">Pagamento único</span>
+          <small style="color:var(--muted);font-weight:700">sem mensalidade — ativação neste aparelho</small>
+        </div>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" type="button" data-goto="payment">Quero organizar meu dinheiro →</button>
+          <button class="btn" type="button" data-goto="activate">Já comprei, ativar</button>
+        </div>
+        <div class="trust">
+          <span>Pagamento só no Pix</span>
+          <span>Garantia de 7 dias</span>
+          <span>Funciona no celular</span>
+          <span>Seus dados ficam no seu aparelho</span>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <h3>Painel de 2027</h3>
+        <div class="sub">Saldo, rendas e gastos de cada mês</div>
+        <div class="saldo-card">
+          <small>Saldo do mês</small>
+          <div class="v">Você no controle</div>
+          <div class="row"><span>↑ Rendas</span><span>↓ Gastos</span><span>◆ Investido</span></div>
+        </div>
+        <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:76%"></i><i style="height:88%"></i><i style="height:100%"></i></div>
+        <div class="mini-row" style="margin-top:12px"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:rgba(46,230,168,.16)">💼</span><span>Salário<small>Renda recorrente</small></span></span><span class="pos">todo mês</span></div>
+        <div class="mini-row"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:rgba(251,113,133,.16)">🛒</span><span>Mercado<small>Gasto por categoria</small></span></span><span>pago ✓</span></div>
+        <div class="mini-row"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:rgba(94,162,255,.16)">📈</span><span>Investimento<small>Projeção até dez/2027</small></span></span><span class="pos">crescendo</span></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <h2>Tudo que você precisa, num lugar só</h2>
+      <p class="sub">Nada de anotar em caderno ou perder o controle no meio do mês. Você cadastra em segundos e o aplicativo faz as contas por você.</p>
+      <div class="grid cols3">
+        <div class="card"><div class="ico">💼</div><h3>Rendas organizadas</h3><p>Salário, extras, vendas e bicos — uma vez só ou recorrente todo mês, mês a mês durante 2027 inteiro.</p></div>
+        <div class="card"><div class="ico">🧾</div><h3>Gastos sob controle</h3><p>Por categoria e forma de pagamento, com marcado de pago ou pendente e gráfico mostrando onde o dinheiro está indo.</p></div>
+        <div class="card"><div class="ico">📈</div><h3>Investimentos com projeção</h3><p>Poupança, CDB, Tesouro e outros: informe o aporte mensal e a rentabilidade e veja quanto pode juntar até dezembro de 2027.</p></div>
+        <div class="card"><div class="ico">🎯</div><h3>Metas de economia</h3><p>Crie suas metas — viagem, reserva de emergência, um bem — e acompanhe a barra de progresso até alcançar.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Painel do ano todo</h3><p>Saldo do mês e do ano, gráfico de rendas contra gastos nos 12 meses e visão completa de 2027 numa tela só.</p></div>
+        <div class="card"><div class="ico">💬</div><h3>Resumo no WhatsApp</h3><p>Botões que montam o resumo do mês, das contas pendentes e do ano, prontos para enviar no seu WhatsApp.</p></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Como funciona</h2>
+      <p class="sub">Três passos simples: pagar, enviar o comprovante e ativar com o código que o vendedor te mandar.</p>
+      <div class="steps">
+        <div class="card step"><span class="n">1</span><div><h3>Pague R$ 14,97 no Pix</h3><p>Clique em “Quero organizar meu dinheiro”, copie a chave ou escaneie o QR Code e pague no aplicativo do seu banco.</p></div></div>
+        <div class="card step"><span class="n">2</span><div><h3>Envie o comprovante</h3><p>Mande o comprovante no WhatsApp do vendedor pelo botão da tela de pagamento e receba seu código de ativação.</p></div></div>
+        <div class="card step"><span class="n">3</span><div><h3>Ative e comece</h3><p>Digite seu nome, telefone e o código nesta mesma página. O aplicativo libera na hora, neste aparelho, e você já cadastra suas rendas e gastos.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="offer">
+        <div>
+          <h2 style="margin-top:0">O que está incluído</h2>
+          <ul>
+            <li>Aplicativo completo de controle financeiro para os 12 meses de 2027</li>
+            <li>Rendas e gastos recorrentes, categorias e contas pagas/pendentes</li>
+            <li>Investimentos com projeção de juros compostos até dez/2027</li>
+            <li>Metas de economia com barra de progresso</li>
+            <li>Resumo do mês e do ano pronto para o WhatsApp</li>
+            <li>Backup para baixar e restaurar seus dados</li>
+            <li>Código de ativação pessoal, no seu nome e telefone</li>
+          </ul>
+        </div>
+        <div>
+          <div style="color:var(--muted);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em">Pagamento único, só no Pix</div>
+          <div class="big-price">R$ 14,97</div>
+          <p style="color:var(--muted);line-height:1.55;margin:10px 0 18px">Sem mensalidade, sem assinatura, sem taxa escondida. Pagou uma vez, o aplicativo fica ativado neste aparelho.</p>
+          <button class="btn btn-primary" type="button" data-goto="payment" style="width:100%;min-height:56px;font-size:16.5px">Quero organizar meu dinheiro →</button>
+          <p style="color:var(--muted2);font-size:12.5px;text-align:center;margin:12px 0 0">Após o pagamento, envie o comprovante no WhatsApp para receber o código de ativação.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="card guarantee">
+        <span class="shield">🛡️</span>
+        <div>
+          <h3 style="margin:2px 0 8px">Garantia de 7 dias</h3>
+          <p>Se em até 7 dias você achar que o aplicativo não é para você, é só chamar no WhatsApp do vendedor e pedir o reembolso do Pix. Sem perguntas, sem burocracia — o risco é todo nosso.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <h2>Perguntas frequentes</h2>
+      <p class="sub">Tudo o que você precisa saber antes de comprar.</p>
+      <details class="faq"><summary>Preciso baixar algum aplicativo?</summary><p>Não. Funciona direto no navegador do celular ou do computador, pelo mesmo link desta página. Depois de ativar, é só abrir o link quando quiser usar — vale salvar nos favoritos ou na tela inicial.</p></details>
+      <details class="faq"><summary>Como recebo o acesso depois de pagar?</summary><p>Você paga o Pix de R$ 14,97, envia o comprovante no WhatsApp do vendedor (tem um botão pronto na tela de pagamento) e recebe um código de ativação. Aí é só digitar seu nome, telefone e o código em “Já comprei” para liberar o aplicativo neste aparelho.</p></details>
+      <details class="faq"><summary>Meus dados ficam onde? Alguém vê minhas finanças?</summary><p>Seus lançamentos ficam salvos só no seu aparelho, neste navegador. Ninguém — nem o vendedor — tem acesso às suas rendas e gastos. Nos Ajustes do aplicativo há um backup para você baixar e guardar, e restaurar se trocar de celular.</p></details>
+      <details class="faq"><summary>Serve para quem ganha pouco ou é autônomo?</summary><p>Serve. Você cadastra qualquer tipo de renda (salário, diária, vendas, bicos) e qualquer gasto. Para quem tem renda variável, o painel mês a mês ajuda a enxergar os meses bons e os apertados.</p></details>
+      <details class="faq"><summary>E se eu trocar de celular?</summary><p>Baixe o backup nos Ajustes do aplicativo antes de trocar e restaure no aparelho novo. Se precisar de um novo código de ativação, chame o vendedor no WhatsApp com o comprovante.</p></details>
+      <details class="faq"><summary>É mensalidade?</summary><p>Não. São R$ 14,97 uma única vez, só no Pix. Nada de cartão, nada de cobrança todo mês.</p></details>
+    </section>
+
+    <section class="block" style="padding-top:0" id="contactSection">
+      <h2>Ficou alguma dúvida?</h2>
+      <p class="sub">Chame o vendedor no canal que preferir. Resposta de pessoa de verdade, não de robô.</p>
+      <div class="contact-row" id="contactRow"></div>
+    </section>
+  </div>
+  <footer>
+    <div class="wrap">
+      Controle Financeiro 2027 · Synapse Automação · Pagamento único de R$ 14,97 via Pix · Garantia de 7 dias.<br>
+      Seus dados financeiros ficam salvos apenas no seu aparelho.
+      <br><button class="adm-link" type="button" id="admLink">Área do vendedor (ADM)</button>
+    </div>
+  </footer>
+</main>
+
+<!-- ============ PAGAMENTO PIX ============ -->
+<main class="view" id="view-payment">
+  <div class="wrap" style="max-width:640px">
+    <div class="page-head">
+      <button class="btn btn-ghost" type="button" data-goto="sales">← Voltar</button>
+      <h2 style="margin-top:16px">Pagar com Pix</h2>
+      <p>Controle Financeiro 2027 · pagamento único, sem mensalidade. Pague, envie o comprovante e receba seu código de ativação.</p>
+    </div>
+    <div id="pixMissing" class="notice warn" style="display:none;margin-top:18px">A chave Pix ainda não foi cadastrada nesta página. Chame o vendedor nos contatos abaixo para concluir a compra.</div>
+    <div class="panel pix-box" style="margin-top:18px" id="pixPanel">
+      <div style="color:var(--muted);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em">Valor exato</div>
+      <div class="sora" style="font-size:46px;font-weight:800;line-height:1.15">R$ 14,97</div>
+      <div id="qr" aria-label="QR Code do Pix"></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 6px">Escaneie o QR Code no aplicativo do seu banco<br>ou use o Pix copia-e-cola abaixo.</p>
+      <div class="kv"><span>Recebedor</span><b id="pixName">—</b></div>
+      <div class="kv"><span>Chave Pix</span><b id="pixKey">—</b></div>
+      <div class="two" style="margin-top:16px">
+        <button class="btn" type="button" id="copyKeyBtn">📋 Copiar chave</button>
+        <button class="btn btn-primary" type="button" id="copyPayloadBtn">📋 Copiar copia-e-cola</button>
+      </div>
+      <div class="mono" id="pixPayload" style="margin-top:14px"></div>
+    </div>
+    <div class="panel">
+      <h3>Depois de pagar, envie o comprovante</h3>
+      <p style="color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:14.5px">Toque no botão abaixo: o WhatsApp do vendedor abre com a mensagem pronta. É só completar seu nome, anexar o comprovante do Pix e enviar. Você recebe o <b style="color:var(--text)">código de ativação</b> na resposta.</p>
+      <a class="btn btn-green" id="proofBtn" href="#" target="_blank" rel="noopener" style="width:100%;min-height:56px;font-size:16px">💬 Enviar comprovante no WhatsApp</a>
+      <div class="contact-row" id="contactRowPay" style="margin-top:14px"></div>
+      <p style="color:var(--muted2);font-size:12.5px;line-height:1.55;margin:16px 0 0">Já pagou e recebeu o código? <a href="#" data-goto="activate">Ativar o aplicativo aqui →</a><br>Garantia de 7 dias: se não gostar, peça o reembolso do Pix no WhatsApp.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ATIVAÇÃO ============ -->
+<main class="view" id="view-activate">
+  <div class="wrap" style="max-width:560px">
+    <div class="page-head">
+      <button class="btn btn-ghost" type="button" data-goto="sales">← Voltar</button>
+      <h2 style="margin-top:16px">Ativar o aplicativo</h2>
+      <p>Digite o nome e o telefone que você informou ao vendedor e o código de ativação que recebeu no WhatsApp. A ativação vale para este aparelho.</p>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div id="activateMsg"></div>
+      <form id="activateForm">
+        <div class="field"><label for="actName">Seu nome</label><input type="text" id="actName" autocomplete="name" placeholder="Ex.: Maria Silva" required></div>
+        <div class="field"><label for="actPhone">Seu telefone (WhatsApp)</label><input type="tel" id="actPhone" autocomplete="tel" inputmode="tel" placeholder="Ex.: (11) 99999-9999" required></div>
+        <div class="field"><label for="actCode">Código de ativação</label><input type="text" id="actCode" placeholder="CF27-XXXX-XXXX-XXXX" style="text-transform:uppercase" required></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;min-height:56px;font-size:16.5px">Ativar e abrir o aplicativo →</button>
+      </form>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:18px 0 0">Ainda não comprou? <a href="#" data-goto="payment">Pagar R$ 14,97 no Pix →</a><br>Pagou e não recebeu o código? Envie o comprovante no WhatsApp do vendedor na tela de pagamento.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ APLICATIVO ============ -->
+<main class="view" id="view-app">
+  <div class="wrap app-shell">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="margin-right:auto">
+        <h2 class="sora" style="margin:0;font-size:24px" id="appTitle">Meu dinheiro em 2027</h2>
+        <div style="color:var(--muted);font-size:13px" id="appSubtitle">Dados salvos só neste aparelho</div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="backAdmBtn" style="display:none">← Voltar ao ADM</button>
+      <button class="btn btn-ghost" type="button" id="buyerLogoutBtn">Sair</button>
+    </div>
+    <div class="months" id="monthChips"></div>
+
+    <!-- Painel -->
+    <div class="tabview on" id="tab-painel">
+      <div class="stat-grid">
+        <div class="stat hero-stat"><small id="statSaldoLabel">Saldo do mês</small><div class="v" id="statSaldo">R$ 0,00</div></div>
+        <div class="stat"><small>Rendas</small><div class="v pos" id="statIn">R$ 0,00</div></div>
+        <div class="stat"><small>Gastos</small><div class="v neg" id="statOut">R$ 0,00</div></div>
+        <div class="stat"><small>A pagar (pendente)</small><div class="v" id="statPending" style="color:var(--amber)">R$ 0,00</div></div>
+        <div class="stat"><small>Investido (projeção dez/2027)</small><div class="v" id="statInv" style="color:#8fc1ff">R$ 0,00</div></div>
+      </div>
+      <div class="panel">
+        <h3>Rendas × gastos em 2027<span class="hint">Os 12 meses do ano, lado a lado</span></h3>
+        <div class="chart" id="yearChart"></div>
+        <div class="legend"><span><i style="background:#2ee6a8"></i>Rendas</span><span><i style="background:#fb7185"></i>Gastos</span></div>
+      </div>
+      <div class="panel">
+        <h3>🎯 Minhas metas</h3>
+        <div id="goalsList"></div>
+        <form id="goalForm" style="margin-top:14px">
+          <div class="two">
+            <div class="field"><label for="goalName">Meta</label><input type="text" id="goalName" placeholder="Ex.: Reserva de emergência" required></div>
+            <div class="field"><label for="goalTarget">Valor alvo (R$)</label><input type="number" id="goalTarget" min="1" step="0.01" inputmode="decimal" placeholder="5000" required></div>
+          </div>
+          <div class="field"><label for="goalSaved">Já guardado (R$)</label><input type="number" id="goalSaved" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Adicionar meta</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>💬 Resumo no WhatsApp<span class="hint">Abre o WhatsApp com a mensagem pronta para enviar</span></h3>
+        <div style="display:grid;gap:10px">
+          <button class="btn btn-green" type="button" id="waMonthBtn">Enviar resumo do mês</button>
+          <button class="btn" type="button" id="waPendingBtn">Enviar contas pendentes</button>
+          <button class="btn" type="button" id="waYearBtn">Enviar resumo do ano</button>
+        </div>
+        <p style="color:var(--muted2);font-size:12.5px;margin:12px 0 0;line-height:1.5">Cadastre seu número nos Ajustes para abrir direto na sua conversa, ou escolha o contato na hora de enviar.</p>
+      </div>
+    </div>
+
+    <!-- Rendas -->
+    <div class="tabview" id="tab-rendas">
+      <div class="panel">
+        <h3>💼 Nova renda</h3>
+        <form id="incomeForm">
+          <div class="field"><label for="incDesc">Descrição</label><input type="text" id="incDesc" placeholder="Ex.: Salário, vendas, bico" required></div>
+          <div class="two">
+            <div class="field"><label for="incAmount">Valor (R$)</label><input type="number" id="incAmount" min="0.01" step="0.01" inputmode="decimal" placeholder="2500" required></div>
+            <div class="field"><label for="incCat">Tipo</label>
+              <select id="incCat"><option>Salário</option><option>Extras / bicos</option><option>Vendas</option><option>Aluguel recebido</option><option>Benefício</option><option>Outro</option></select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="incMonth">Mês</label><select id="incMonth"></select></div>
+            <label class="check-line" style="align-self:end"><input type="checkbox" id="incRecurring"> Repete todo mês</label>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Adicionar renda</button>
+        </form>
+      </div>
+      <div class="panel"><h3 id="incomeListTitle">Rendas do mês</h3><div id="incomeList"></div></div>
+    </div>
+
+    <!-- Gastos -->
+    <div class="tabview" id="tab-gastos">
+      <div class="panel">
+        <h3>🧾 Novo gasto</h3>
+        <form id="expenseForm">
+          <div class="field"><label for="expDesc">Descrição</label><input type="text" id="expDesc" placeholder="Ex.: Aluguel, mercado, conta de luz" required></div>
+          <div class="two">
+            <div class="field"><label for="expAmount">Valor (R$)</label><input type="number" id="expAmount" min="0.01" step="0.01" inputmode="decimal" placeholder="350" required></div>
+            <div class="field"><label for="expCat">Categoria</label>
+              <select id="expCat"><option>Moradia</option><option>Mercado</option><option>Transporte</option><option>Contas (luz, água, internet)</option><option>Saúde</option><option>Educação</option><option>Lazer</option><option>Cartão / dívidas</option><option>Outro</option></select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="expPay">Forma de pagamento</label>
+              <select id="expPay"><option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Boleto</option><option>Dinheiro</option></select></div>
+            <div class="field"><label for="expMonth">Mês</label><select id="expMonth"></select></div>
+          </div>
+          <div class="two">
+            <label class="check-line"><input type="checkbox" id="expRecurring"> Repete todo mês</label>
+            <label class="check-line"><input type="checkbox" id="expPaid" checked> Já paguei</label>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Adicionar gasto</button>
+        </form>
+      </div>
+      <div class="panel"><h3>Gastos por categoria<span class="hint" id="catHint"></span></h3><div id="catChart"></div></div>
+      <div class="panel"><h3 id="expenseListTitle">Gastos do mês</h3><div id="expenseList"></div></div>
+    </div>
+
+    <!-- Investir -->
+    <div class="tabview" id="tab-investir">
+      <div class="panel">
+        <h3>📈 Novo investimento</h3>
+        <form id="invForm">
+          <div class="field"><label for="invName">Nome</label><input type="text" id="invName" placeholder="Ex.: CDB do banco, poupança" required></div>
+          <div class="two">
+            <div class="field"><label for="invType">Tipo</label>
+              <select id="invType"><option>Poupança</option><option>CDB</option><option>Tesouro Direto</option><option>Fundos</option><option>Ações / FIIs</option><option>Outro</option></select></div>
+            <div class="field"><label for="invStart">Começa em</label><select id="invStart"></select></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="invInitial">Valor inicial (R$)</label><input type="number" id="invInitial" min="0" step="0.01" inputmode="decimal" placeholder="1000"></div>
+            <div class="field"><label for="invMonthly">Aporte mensal (R$)</label><input type="number" id="invMonthly" min="0" step="0.01" inputmode="decimal" placeholder="200"></div>
+          </div>
+          <div class="field"><label for="invRate">Rentabilidade ao mês (%)</label><input type="number" id="invRate" min="0" step="0.01" inputmode="decimal" placeholder="0,90"><small>Ex.: poupança ≈ 0,50% ao mês · CDB a 100% do CDI ≈ 0,90% ao mês. É uma estimativa, não garantia de rendimento.</small></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Adicionar investimento</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Projeção até dezembro de 2027<span class="hint">Juros compostos com seus aportes mensais</span></h3>
+        <div class="chart" id="invChart"></div>
+        <div class="legend"><span><i style="background:#5ea2ff"></i>Patrimônio projetado</span></div>
+        <div id="invSummary" style="margin-top:14px"></div>
+      </div>
+      <div class="panel"><h3>Meus investimentos</h3><div id="invList"></div></div>
+    </div>
+
+    <!-- Ajustes -->
+    <div class="tabview" id="tab-ajustes">
+      <div class="panel">
+        <h3>⚙️ Meus dados</h3>
+        <div class="field"><label for="setName">Seu nome</label><input type="text" id="setName" placeholder="Como quer ser chamado"></div>
+        <div class="field"><label for="setWhats">Seu WhatsApp (com DDD)</label><input type="tel" id="setWhats" inputmode="tel" placeholder="(11) 99999-9999"><small>Usado nos botões de resumo para abrir direto na sua conversa.</small></div>
+        <button class="btn btn-primary" type="button" id="saveSettingsBtn" style="width:100%">Salvar</button>
+      </div>
+      <div class="panel">
+        <h3>💾 Backup dos seus dados<span class="hint">Seus dados ficam só neste aparelho. Baixe o backup de vez em quando.</span></h3>
+        <div style="display:grid;gap:10px">
+          <button class="btn" type="button" id="exportBtn">⬇ Baixar backup</button>
+          <label class="btn" for="importFile" style="cursor:pointer">⬆ Restaurar backup</label>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        </div>
+        <div id="backupMsg" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h3>Conta</h3>
+        <div class="kv"><span>Ativado para</span><b id="activatedFor">—</b></div>
+        <p style="color:var(--muted);font-size:13px;line-height:1.55">Trocou de celular? Restaure o backup no aparelho novo e, se precisar de novo código, chame o vendedor no WhatsApp com o comprovante.</p>
+        <button class="btn btn-danger" type="button" id="deactivateBtn">Sair</button>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Aplicativo">
+    <div class="bottom-nav-in">
+      <button type="button" data-tab="painel" class="on"><span class="ic">📊</span>Painel</button>
+      <button type="button" data-tab="rendas"><span class="ic">💼</span>Rendas</button>
+      <button type="button" data-tab="gastos"><span class="ic">🧾</span>Gastos</button>
+      <button type="button" data-tab="investir"><span class="ic">📈</span>Investir</button>
+      <button type="button" data-tab="ajustes"><span class="ic">⚙️</span>Ajustes</button>
+    </div>
+  </nav>
+</main>
+
+<!-- ============ PAINEL ADM ============ -->
+<main class="view" id="view-admin">
+  <div class="wrap" style="max-width:760px;padding-bottom:80px">
+    <div class="page-head">
+      <button class="btn btn-ghost" type="button" data-goto="sales">← Voltar à página de vendas</button>
+      <h2 style="margin-top:16px">Painel do ADM</h2>
+      <p>Área do vendedor: cadastre seu Pix e contatos, gere o link da loja para divulgar, crie códigos de ativação para quem pagou e siga o plano de vendas.</p>
+    </div>
+
+    <div class="panel" id="admLoginPanel" style="margin-top:18px">
+      <h3 id="admLoginTitle">Entrar no painel do vendedor</h3>
+      <div id="admLoginMsg"></div>
+      <form id="admLoginForm">
+        <div class="field"><label for="admEmail">E-mail do dono</label><input type="email" id="admEmail" autocomplete="username" value="vendas.automacao.ai@gmail.com" readonly required></div>
+        <div class="field"><label for="admPass">Senha</label><input type="password" id="admPass" autocomplete="current-password" required><small>Login real no servidor. Sem cadastro: só a conta do dono entra.</small></div>
+        <button class="btn btn-primary" type="submit" id="admLoginBtn" style="width:100%;min-height:52px">Entrar no painel</button>
+      </form>
+    </div>
+
+    <div id="admContent" style="display:none;margin-top:18px">
+      <div class="panel"><h3>Ver como comprador<span class="hint">Abre o aplicativo do comprador para conferir. Para voltar, use “Voltar ao ADM” no topo do aplicativo.</span></h3><button class="btn btn-primary" type="button" id="viewAsBuyerBtn" style="width:100%;min-height:52px">👁 Ver como comprador</button></div>
+      <div class="notice info"><b>Como vender com esta página (leia uma vez):</b> esta é uma página pública sem servidor, então o Pix e os contatos que você cadastra aqui ficam salvos <b>neste aparelho</b>. Para os compradores verem seu Pix, gere o <b>link da loja</b> abaixo (ele leva Pix e contatos dentro do próprio link) e divulgue <b>esse</b> link no TikTok, Instagram e WhatsApp. Quem abrir o link da loja vê a página de vendas já com seu Pix e seus botões de contato.</div>
+
+      <div class="panel">
+        <h3>1 · Seu Pix e seus contatos</h3>
+        <div class="field"><label for="admPixKey">Chave Pix (recebe os R$ 14,97)</label><input type="text" id="admPixKey" placeholder="CPF, telefone, e-mail ou chave aleatória"></div>
+        <div class="two">
+          <div class="field"><label for="admPixName">Nome do recebedor</label><input type="text" id="admPixName" placeholder="Nome que aparece no Pix"></div>
+          <div class="field"><label for="admCity">Cidade</label><input type="text" id="admCity" placeholder="Carapicuíba"></div>
+        </div>
+        <div class="field"><label for="admWhats">WhatsApp para receber comprovantes (com DDD)</label><input type="tel" id="admWhats" inputmode="tel" placeholder="(11) 99999-9999"></div>
+        <div class="two">
+          <div class="field"><label for="admInsta">Instagram (@usuário)</label><input type="text" id="admInsta" placeholder="@synapseautomacao"></div>
+          <div class="field"><label for="admTiktok">TikTok (@usuário)</label><input type="text" id="admTiktok" placeholder="@seuusuario"></div>
+        </div>
+        <button class="btn btn-primary" type="button" id="admSaveBtn" style="width:100%;min-height:52px">Salvar cadastro</button>
+        <div id="admSaveMsg" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel">
+        <h3>2 · Link da loja para divulgar<span class="hint">Cole o link público desta página, gere o link completo e divulgue esse</span></h3>
+        <div class="field"><label for="admBaseLink">Link público da página</label><input type="url" id="admBaseLink" placeholder="Cole aqui o link público que você recebeu"><small>É o link compartilhável desta página. O gerador só acrescenta seu Pix e contatos ao final dele.</small></div>
+        <button class="btn btn-primary" type="button" id="admGenLinkBtn" style="width:100%">Gerar link da loja</button>
+        <div id="admLinkOut" style="margin-top:14px"></div>
+      </div>
+
+      <div class="panel">
+        <h3>3 · Gerar código de ativação<span class="hint">Quando o comprador enviar o comprovante, gere o código no servidor com o nome e telefone dele (sem vencimento)</span></h3>
+        <div class="two">
+          <div class="field"><label for="buyerName">Nome do comprador</label><input type="text" id="buyerName" placeholder="Ex.: Maria Silva"></div>
+          <div class="field"><label for="buyerPhone">Telefone (WhatsApp)</label><input type="tel" id="buyerPhone" inputmode="tel" placeholder="(11) 99999-9999"></div>
+        </div>
+        <button class="btn btn-primary" type="button" id="genCodeBtn" style="width:100%;min-height:52px">Gerar código</button>
+        <div id="codeOut"></div>
+        <div class="notice info" style="margin:16px 0 0">O código só é entregue depois de gravado no servidor e a ativação do comprador é conferida no servidor. Códigos antigos (gerados na página) não valem mais. Se a tabela de códigos ainda não existir no servidor, nada é gerado nem liberado.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Códigos de ativação no servidor<span class="hint">Lista real do servidor: revogue ou reative quando precisar</span></h3>
+        <div id="salesList"></div>
+        <div class="kv" style="border:none"><span>Códigos ativos × R$ 14,97</span><b id="salesTotal">R$ 0,00</b></div>
+      </div>
+
+      <div class="panel script-card">
+        <h3>4 · Plano de vendas — TikTok, Instagram e WhatsApp</h3>
+        <p class="desc">Roteiros prontos para copiar e colar. Troque os trechos entre colchetes pelo seu link da loja. Poste 1 vídeo por dia nos primeiros 7 dias, sempre mostrando a tela do aplicativo no celular (grave a tela usando de verdade, com dados de exemplo seus).</p>
+
+        <h3 style="margin-top:20px">🎬 Vídeo 1 — TikTok / Reels (o problema)</h3>
+        <p class="desc">Grave falando para a câmera ou só a tela do celular. Primeiros 3 segundos são o gancho — fale olhando para a câmera.</p>
+        <div class="copy-block"><textarea readonly id="script1">Você sabe para onde foi seu dinheiro esse mês? 👀
+Eu não sabia. Por isso criei um aplicativo de controle financeiro pra 2027: cadastro minhas rendas, meus gastos por categoria, meus investimentos — e vejo o saldo de cada mês numa tela só.
+Custa R$ 14,97 uma única vez, sem mensalidade. Pagamento no Pix.
+Link na bio pra garantir o seu. Comenta EU QUERO que eu te mando no direct.
+#controlefinanceiro #financaspessoais #organizacaofinanceira #dinheiro #2027</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="script1">📋 Copiar roteiro 1</button>
+
+        <h3 style="margin-top:24px">🎬 Vídeo 2 — TikTok / Reels (mostrando o app)</h3>
+        <p class="desc">Grave a tela: cadastre um salário, um aluguel, um mercado e um investimento de R$ 200/mês. Mostre o gráfico e a projeção.</p>
+        <div class="copy-block"><textarea readonly id="script2">Olha como é simples organizar o dinheiro em 2027 📱
+Cadastrei meu salário, meu aluguel e o mercado... e o aplicativo já mostra meu saldo do mês e onde estou gastando mais.
+E aqui: se eu guardar R$ 200 por mês investindo, ele projeta quanto junto até dezembro de 2027 📈
+Tudo isso por R$ 14,97, pagamento único no Pix, sem mensalidade.
+Link na bio. Comenta EU QUERO 👇
+#controlefinanceiro #investimento #metas2027 #financas</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="script2">📋 Copiar roteiro 2</button>
+
+        <h3 style="margin-top:24px">🎬 Vídeo 3 — TikTok / Reels (objeções)</h3>
+        <div class="copy-block"><textarea readonly id="script3">“Mas eu não entendo de planilha...” — não precisa. É um aplicativo feito pra celular, você só digita o valor e ele faz as contas.
+“Tem mensalidade?” — Não. R$ 14,97 uma vez só, no Pix.
+“E meus dados?” — Ficam só no seu celular. Ninguém vê suas finanças.
+“E se eu não gostar?” — 7 dias de garantia, devolvo seu Pix.
+Controle Financeiro 2027, link na bio 🔗
+#controlefinanceiro #semmensalidade #pix #organizacao</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="script3">📋 Copiar roteiro 3</button>
+
+        <h3 style="margin-top:24px">📸 Legenda do Instagram (feed e Reels)</h3>
+        <div class="copy-block"><textarea readonly id="scriptInsta">Chega de chegar no fim do mês sem saber para onde o dinheiro foi. 💸
+
+Criei o Controle Financeiro 2027: um aplicativo direto no celular para você cadastrar rendas, controlar gastos por categoria, acompanhar investimentos com projeção até dezembro de 2027 e bater suas metas de economia.
+
+✅ R$ 14,97 — pagamento único, sem mensalidade
+✅ Só no Pix, com garantia de 7 dias
+✅ Seus dados ficam só no seu aparelho
+
+Link na bio para garantir o seu. Dúvidas? Chama no direct ou no WhatsApp. 👇
+#controlefinanceiro #financaspessoais #metas2027 #organizacaofinanceira #investimento</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="scriptInsta">📋 Copiar legenda</button>
+
+        <h3 style="margin-top:24px">💬 Mensagem de WhatsApp (status e contatos)</h3>
+        <p class="desc">Poste no status todo dia e envie para contatos que você conhece — sem spam em massa, que derruba o número.</p>
+        <div class="copy-block"><textarea readonly id="scriptWhats">Oi! Criei um aplicativo de controle financeiro pra 2027 📱💰
+Nele você cadastra suas rendas e gastos, acompanha investimentos e metas, e vê o saldo de cada mês — tudo no celular, sem planilha.
+Custa R$ 14,97 uma única vez (Pix, sem mensalidade) e tem garantia de 7 dias.
+Dá uma olhada: [COLE AQUI O LINK DA LOJA]
+Qualquer dúvida me chama aqui mesmo!</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="scriptWhats">📋 Copiar mensagem</button>
+
+        <h3 style="margin-top:24px">💬 Resposta pronta para quem comentar “EU QUERO”</h3>
+        <div class="copy-block"><textarea readonly id="scriptReply">Oi! Que bom que você quer organizar seu dinheiro em 2027 🙌
+É simples: abre esse link, paga R$ 14,97 no Pix e me envia o comprovante aqui no WhatsApp que eu te mando o código de ativação na hora:
+[COLE AQUI O LINK DA LOJA]
+Tem garantia de 7 dias: se não gostar, devolvo seu Pix. Qualquer dúvida, me chama!</textarea></div>
+        <button class="btn btn-ghost" type="button" data-copy="scriptReply">📋 Copiar resposta</button>
+
+        <h3 style="margin-top:24px">🗓️ Calendário de 7 dias</h3>
+        <div class="kv"><span>Dia 1</span><b>Vídeo 1 (o problema) + status no WhatsApp</b></div>
+        <div class="kv"><span>Dia 2</span><b>Vídeo 2 (mostrando o app) + story com enquete “você sabe quanto gastou esse mês?”</b></div>
+        <div class="kv"><span>Dia 3</span><b>Mensagem de WhatsApp para 10 contatos conhecidos</b></div>
+        <div class="kv"><span>Dia 4</span><b>Vídeo 3 (objeções) + responder todos os comentários</b></div>
+        <div class="kv"><span>Dia 5</span><b>Story mostrando a projeção de investimento + caixinha de perguntas</b></div>
+        <div class="kv"><span>Dia 6</span><b>Repostar o vídeo que mais rendeu comentários, com novo gancho</b></div>
+        <div class="kv"><span>Dia 7</span><b>Vídeo “últimos dias pra começar 2027 organizado” + status</b></div>
+        <p class="desc" style="margin-top:14px">Regras de ouro: responda todo comentário em até 1 hora; fixe um comentário com “link na bio, R$ 14,97 no Pix”; nunca prometa ganho de investimento — a projeção é estimativa; e entregue o código assim que o comprovante chegar, que é isso que gera indicação.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Segurança do painel</h3>
+        <p style="color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:14.5px">Este painel só abre com o login real do dono no servidor. Não há senha guardada nesta página nem cadastro de novos usuários. Para trocar a senha, use a conta do dono no Supabase.</p>
+        <button class="btn btn-danger" type="button" id="admLogoutBtn">Sair do painel</button>
+        <div id="admSecMsg" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var PRICE=14.97;
+var MONTHS=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var MONTHS_S=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(v){return (v<0?"-":"")+"R$ "+Math.abs(v).toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function digits(s){return String(s||"").replace(/\D/g,"")}
+function normPhone(s){var d=digits(s);if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);return d}
+function normName(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase().replace(/\s+/g," ")}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(text,msg){
+  function done(){toast(msg||"Copiado!")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Selecione e copie manualmente")}document.body.removeChild(ta)}
+}
+function load(key,def){try{var v=localStorage.getItem(key);return v?JSON.parse(v):def}catch(e){return def}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+/* Segurança: apaga credencial/códigos/ativação antigos guardados na página.
+   Mantém só os dados financeiros, a configuração da loja e a ativação nova (conferida no servidor). */
+(function(){try{var ks=[];for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));
+ks.forEach(function(k){if(k&&/^cf27v_(adm.*|sales.*|codes?.*|cred.*|activation)$/.test(k))localStorage.removeItem(k)})}catch(e){}})();
+
+/* ---------- config (ADM local + parâmetros do link da loja) ---------- */
+var params=new URLSearchParams(location.search);
+var localCfg=load("cf27v_config",{});
+var cfg={
+  pix:params.get("pix")||localCfg.pix||"",
+  nome:params.get("nome")||localCfg.nome||"",
+  cidade:params.get("cidade")||localCfg.cidade||"Carapicuiba",
+  whats:params.get("whats")||localCfg.whats||"11999099102",
+  insta:params.get("insta")||localCfg.insta||"",
+  tiktok:params.get("tiktok")||localCfg.tiktok||""
+};
+
+/* ---------- servidor (Supabase): login do dono + códigos de ativação ---------- */
+var SB_URL="https://yhhupiakvrqldxqbjmca.supabase.co";
+var SB_KEY="sb_publishable_vl8QoorrE0zb7aQxc5N37g_tyOlPif-";
+var OWNER_EMAIL="vendas.automacao.ai@gmail.com";
+var PRODUTO="controle-financeiro";
+function sbHeaders(token){var h={"apikey":SB_KEY,"Content-Type":"application/json"};h["Authorization"]="Bearer "+(token||SB_KEY);return h}
+function getSession(){try{var v=sessionStorage.getItem("cf27v_adm_session");return v?JSON.parse(v):null}catch(e){return null}}
+function setSession(sess){try{if(sess)sessionStorage.setItem("cf27v_adm_session",JSON.stringify(sess));else sessionStorage.removeItem("cf27v_adm_session")}catch(e){}}
+function sessionFrom(data){return{access_token:data.access_token,refresh_token:data.refresh_token||"",expires_at:Date.now()+((+data.expires_in||3600)*1000)}}
+/* Valida a sessão no servidor (GET /auth/v1/user). Só a conta do dono passa. */
+function validateSession(){
+  var sess=getSession();if(!sess||!sess.access_token)return Promise.resolve(null);
+  function check(token){return fetch(SB_URL+"/auth/v1/user",{headers:sbHeaders(token)}).then(function(r){
+    if(!r.ok)throw new Error("sessao");return r.json()}).then(function(u){
+    if(!u||String(u.email||"").toLowerCase()!==OWNER_EMAIL)throw new Error("dono");return sess})}
+  if(sess.expires_at&&Date.now()>sess.expires_at-30000&&sess.refresh_token){
+    return fetch(SB_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbHeaders(),body:JSON.stringify({refresh_token:sess.refresh_token})})
+      .then(function(r){if(!r.ok)throw new Error("refresh");return r.json()})
+      .then(function(d){sess=sessionFrom(d);setSession(sess);return check(sess.access_token)})
+      .catch(function(){setSession(null);return null});
+  }
+  return check(sess.access_token).catch(function(){setSession(null);return null});
+}
+/* Ativação: só libera se o servidor responder true. Inventado/sem rede/sem tabela = não libera. */
+function validateCodeOnServer(code){
+  return fetch(SB_URL+"/rest/v1/rpc/validar_codigo_produto",{method:"POST",headers:sbHeaders(),
+    body:JSON.stringify({p_produto:PRODUTO,p_codigo:code})})
+    .then(function(r){if(!r.ok)throw new Error("rpc "+r.status);return r.json()})
+    .then(function(v){return v===true});
+}
+function randomCode(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",bytes=new Uint8Array(12);
+  crypto.getRandomValues(bytes);var out="";
+  for(var i=0;i<12;i++)out+=chars[bytes[i]%chars.length];
+  return "CF27-"+out.slice(0,4)+"-"+out.slice(4,8)+"-"+out.slice(8);
+}
+function codesRequest(method,query,body){
+  var sess=getSession();if(!sess||!sess.access_token)return Promise.reject(new Error("sem sessao"));
+  var h=sbHeaders(sess.access_token);h["Prefer"]="return=representation";
+  return fetch(SB_URL+"/rest/v1/produtos_codigos"+(query||""),{method:method,headers:h,body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.text().then(function(t){var data=null;try{data=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){var err=new Error("codigos "+r.status);err.status=r.status;err.data=data;throw err}return data})});
+}
+
+/* ---------- Pix BR Code (EMV) ---------- */
+function emv(id,val){var len=String(val.length);if(len.length<2)len="0"+len;return id+len+val}
+function crc16(str){var crc=0xFFFF;for(var i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}}return ("0000"+crc.toString(16).toUpperCase()).slice(-4)}
+function cleanEmv(s,max){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9 ]/g,"").trim().slice(0,max)||"RECEBEDOR"}
+function pixPayload(){
+  var key=String(cfg.pix||"").trim();if(!key)return "";
+  var mai=emv("00","BR.GOV.BCB.PIX")+emv("01",key);
+  var p=emv("00","01")+emv("26",mai)+emv("52","0000")+emv("53","986")+emv("54",PRICE.toFixed(2))+emv("58","BR")
+    +emv("59",cleanEmv(cfg.nome,25))+emv("60",cleanEmv(cfg.cidade,15))+emv("62",emv("05","***"))+"6304";
+  return p+crc16(p);
+}
+
+/* ---------- navegação ---------- */
+var activation=load("cf27v_activation_v2",null);
+var previewMode=false;
+function showView(name){
+  if(name==="app"&&!activation&&!previewMode)name="activate";
+  ["sales","payment","activate","app","admin"].forEach(function(v){$("view-"+v).classList.toggle("on",v===name)});
+  $("backAdmBtn").style.display=previewMode?"":"none";
+  $("buyerLogoutBtn").style.display=previewMode?"none":"";
+  window.scrollTo(0,0);
+  if(name==="payment")renderPix();
+  if(name==="app")renderApp();
+  if(name==="admin")renderAdminGate();
+  updateNav();
+}
+function updateNav(){
+  $("navActivateBtn").textContent=activation?"Abrir aplicativo":"Já comprei";
+  $("navBuyBtn").style.display=activation?"none":"";
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-goto]");if(g){e.preventDefault();var dest=g.getAttribute("data-goto");if(dest==="activate"&&activation)dest="app";showView(dest);return}
+  var c=e.target.closest("[data-copy]");if(c){var el=$(c.getAttribute("data-copy"));if(el)copyText(el.value,"Texto copiado! Cole onde for postar.")}
+});
+$("navBuyBtn").addEventListener("click",function(){showView("payment")});
+$("navActivateBtn").addEventListener("click",function(){showView(activation?"app":"activate")});
+$("admLink").addEventListener("click",function(){try{location.hash="adm"}catch(e){}showView("admin")});
+
+/* ---------- contatos do vendedor ---------- */
+function waLink(number,text){var d=normPhone(number);var base=d?"https://wa.me/55"+d:"https://api.whatsapp.com/send";return base+"?text="+encodeURIComponent(text)}
+function contactButtons(){
+  var html="";
+  if(normPhone(cfg.whats))html+='<a class="btn btn-green" target="_blank" rel="noopener" href="'+waLink(cfg.whats,"Oi! Quero saber mais sobre o Controle Financeiro 2027 (R$ 14,97).")+'">💬 WhatsApp</a>';
+  var insta=String(cfg.insta||"").replace(/^@/,"").trim();
+  if(insta)html+='<a class="btn" target="_blank" rel="noopener" href="https://instagram.com/'+encodeURIComponent(insta)+'">📸 Instagram @'+esc(insta)+'</a>';
+  var tt=String(cfg.tiktok||"").replace(/^@/,"").trim();
+  if(tt)html+='<a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@'+encodeURIComponent(tt)+'">🎵 TikTok @'+esc(tt)+'</a>';
+  return html;
+}
+function renderContacts(){
+  var html=contactButtons();
+  $("contactRow").innerHTML=html;
+  $("contactSection").style.display=html?"":"none";
+  $("contactRowPay").innerHTML=html;
+}
+
+/* ---------- pagamento ---------- */
+function renderPix(){
+  var has=!!String(cfg.pix||"").trim();
+  $("pixMissing").style.display=has?"none":"";
+  $("pixPanel").style.display=has?"":"none";
+  if(has){
+    $("pixName").textContent=cfg.nome||"—";
+    $("pixKey").textContent=cfg.pix;
+    var payload=pixPayload();
+    $("pixPayload").textContent=payload;
+    var qr=$("qr");qr.innerHTML="";
+    if(window.QRCode){try{new QRCode(qr,{text:payload,width:210,height:210,correctLevel:QRCode.CorrectLevel.M})}catch(e){qr.innerHTML='<span style="color:#111;font-weight:700;padding:20px">Use o copia-e-cola abaixo</span>'}}
+    else qr.innerHTML='<span style="color:#111;font-weight:700;padding:20px">Use o copia-e-cola abaixo</span>';
+    $("copyKeyBtn").onclick=function(){copyText(String(cfg.pix).trim(),"Chave Pix copiada!")};
+    $("copyPayloadBtn").onclick=function(){copyText(payload,"Pix copia-e-cola copiado! Cole no app do banco.")};
+  }
+  var proof=$("proofBtn");
+  if(normPhone(cfg.whats)){
+    proof.href=waLink(cfg.whats,"Paguei o Controle Financeiro 2027 (R$ 14,97), segue meu comprovante. Meu nome é ___");
+    proof.style.display="";
+  }else proof.style.display="none";
+  renderContacts();
+}
+
+/* ---------- ativação (conferida no servidor) ---------- */
+$("activateForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("actName").value.trim(),phone=$("actPhone").value,code=$("actCode").value.trim().toUpperCase().replace(/\s/g,"");
+  var btn=e.target.querySelector("button[type=submit]");btn.disabled=true;
+  $("activateMsg").innerHTML='<div class="notice info">Conferindo seu código no servidor…</div>';
+  validateCodeOnServer(code).then(function(ok){
+    btn.disabled=false;
+    if(!ok){$("activateMsg").innerHTML='<div class="notice err">Código não reconhecido. Confira se digitou igual ao que recebeu no WhatsApp. Códigos antigos não valem mais — se pagou e não recebeu um código novo, chame o vendedor no WhatsApp (11) 99909-9102 com o comprovante.</div>';return}
+    activation={name:name,phone:normPhone(phone),code:code,at:new Date().toISOString(),verified:true};
+    save("cf27v_activation_v2",activation);
+    var d=loadData();if(!d.settings.name){d.settings.name=name;saveData(d)}
+    if(!d.settings.whats){d.settings.whats=normPhone(phone);saveData(d)}
+    $("activateMsg").innerHTML="";
+    toast("Aplicativo ativado. Bem-vindo(a)!");
+    showView("app");
+  }).catch(function(){
+    btn.disabled=false;
+    $("activateMsg").innerHTML='<div class="notice err">Não consegui conferir o código agora (sem conexão ou servidor indisponível), então nada foi liberado. Tente de novo com internet. Se continuar, chame o vendedor no WhatsApp (11) 99909-9102.</div>';
+  });
+});
+
+/* ---------- dados do aplicativo ---------- */
+function loadData(){var d=load("cf27v_data",null);if(!d||typeof d!=="object")d={};d.incomes=d.incomes||[];d.expenses=d.expenses||[];d.investments=d.investments||[];d.goals=d.goals||[];d.settings=d.settings||{};return d}
+function saveData(d){save("cf27v_data",d)}
+var now=new Date();
+var selMonth=now.getFullYear()<2027?0:(now.getFullYear()>2027?11:now.getMonth()); /* -1 = ano todo */
+function applies(entry,m){return entry.recurring?m>=entry.month:m===entry.month}
+function monthTotals(d,m){
+  var inc=0,out=0,pending=0;
+  d.incomes.forEach(function(x){if(applies(x,m))inc+=+x.amount||0});
+  d.expenses.forEach(function(x){if(applies(x,m)){out+=+x.amount||0;if(!x.paid)pending+=+x.amount||0}});
+  return{inc:inc,out:out,pending:pending,saldo:inc-out};
+}
+function rangeTotals(d){if(selMonth>=0)return monthTotals(d,selMonth);var t={inc:0,out:0,pending:0,saldo:0};for(var m=0;m<12;m++){var x=monthTotals(d,m);t.inc+=x.inc;t.out+=x.out;t.pending+=x.pending;t.saldo+=x.saldo}return t}
+function invProjection(inv){
+  var bal=0,series=[],invested=0,rate=(+inv.rate||0)/100;
+  for(var m=0;m<12;m++){
+    if(m===inv.start){bal=(+inv.initial||0)+(+inv.monthly||0);invested=(+inv.initial||0)+(+inv.monthly||0)}
+    else if(m>inv.start){bal=bal*(1+rate)+(+inv.monthly||0);invested+=(+inv.monthly||0)}
+    series.push(m>=inv.start?bal:0);
+  }
+  return{series:series,final:bal,invested:invested,gain:bal-invested};
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+/* chips e selects de mês */
+(function(){
+  var chips='<button type="button" class="chip" data-month="-1">Ano todo</button>';
+  MONTHS_S.forEach(function(m,i){chips+='<button type="button" class="chip" data-month="'+i+'">'+m+'</button>'});
+  $("monthChips").innerHTML=chips;
+  $("monthChips").addEventListener("click",function(e){var b=e.target.closest("[data-month]");if(!b)return;selMonth=+b.getAttribute("data-month");renderApp()});
+  var opts=MONTHS.map(function(m,i){return '<option value="'+i+'">'+m+" de 2027</option>"}).join("");
+  ["incMonth","expMonth","invStart"].forEach(function(id){$(id).innerHTML=opts;$(id).value=String(Math.max(0,selMonth))});
+})();
+
+document.querySelectorAll(".bottom-nav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".bottom-nav button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["painel","rendas","gastos","investir","ajustes"].forEach(function(t){$("tab-"+t).classList.toggle("on",t===b.getAttribute("data-tab"))});
+    window.scrollTo(0,0);
+  });
+});
+
+function renderApp(){
+  var d=loadData();
+  document.querySelectorAll("#monthChips .chip").forEach(function(c){c.classList.toggle("on",+c.getAttribute("data-month")===selMonth)});
+  var t=rangeTotals(d);
+  var label=selMonth>=0?MONTHS[selMonth]+" de 2027":"2027 inteiro";
+  $("appSubtitle").textContent=(d.settings.name?d.settings.name+" · ":"")+"Dados salvos só neste aparelho";
+  $("statSaldoLabel").textContent="Saldo · "+label;
+  $("statSaldo").textContent=money(t.saldo);
+  $("statIn").textContent=money(t.inc);$("statOut").textContent=money(t.out);$("statPending").textContent=money(t.pending);
+  var invFinal=0;d.investments.forEach(function(inv){invFinal+=invProjection(inv).final});
+  $("statInv").textContent=money(invFinal);
+  /* gráfico do ano */
+  var max=1,rows=[];
+  for(var m=0;m<12;m++){var x=monthTotals(d,m);rows.push(x);max=Math.max(max,x.inc,x.out)}
+  $("yearChart").innerHTML=rows.map(function(x,i){
+    return '<div class="col"><div class="pair"><div class="bar in" style="height:'+Math.max(2,x.inc/max*100)+'%" title="'+MONTHS[i]+" rendas "+money(x.inc)+'"></div><div class="bar out" style="height:'+Math.max(2,x.out/max*100)+'%" title="'+MONTHS[i]+" gastos "+money(x.out)+'"></div></div><label>'+MONTHS_S[i]+'</label></div>';
+  }).join("");
+  renderGoals(d);renderIncomes(d);renderExpenses(d);renderInvestments(d);
+  $("setName").value=d.settings.name||"";$("setWhats").value=d.settings.whats||"";
+  $("activatedFor").textContent=activation?(activation.name+" · "+activation.phone):"—";
+}
+function entryRow(x,kind){
+  var meta=esc(x.cat||x.type||"")+(kind==="exp"?" · "+esc(x.pay||""):"")+" · "+MONTHS_S[x.month]+(x.recurring?" · repete todo mês":"")+(kind==="exp"?(x.paid?" · pago ✓":" · pendente"):"");
+  var btns="";
+  if(kind==="exp")btns+='<button type="button" class="icon-btn" data-toggle-paid="'+x.id+'" title="'+(x.paid?"Marcar como pendente":"Marcar como pago")+'">'+(x.paid?"↩":"✓")+"</button>";
+  btns+='<button type="button" class="icon-btn" data-del="'+kind+":"+x.id+'" title="Excluir">🗑</button>';
+  return '<div class="item"><div class="info"><b>'+esc(x.desc||x.name)+'</b><small>'+meta+'</small></div><span class="amt '+(kind==="inc"?"pos":kind==="exp"?"neg":"")+'">'+(kind==="exp"?"-":"")+money(+x.amount||0)+'</span>'+btns+"</div>";
+}
+function visibleEntries(list){return list.filter(function(x){return selMonth<0||applies(x,selMonth)})}
+function renderIncomes(d){
+  var list=visibleEntries(d.incomes);
+  $("incomeListTitle").textContent="Rendas · "+(selMonth>=0?MONTHS[selMonth]:"2027");
+  $("incomeList").innerHTML=list.length?list.map(function(x){return entryRow(x,"inc")}).join(""):'<div class="empty">Nenhuma renda aqui ainda.<br>Cadastre seu salário ou extras acima para começar.</div>';
+}
+function renderExpenses(d){
+  var list=visibleEntries(d.expenses);
+  $("expenseListTitle").textContent="Gastos · "+(selMonth>=0?MONTHS[selMonth]:"2027");
+  $("expenseList").innerHTML=list.length?list.map(function(x){return entryRow(x,"exp")}).join(""):'<div class="empty">Nenhum gasto aqui ainda.<br>Cadastre aluguel, mercado e contas acima.</div>';
+  var cats={};
+  d.expenses.forEach(function(x){
+    var times=selMonth>=0?(applies(x,selMonth)?1:0):(x.recurring?12-x.month:1);
+    if(times)cats[x.cat]=(cats[x.cat]||0)+(+x.amount||0)*times;
+  });
+  var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
+  var max=keys.length?cats[keys[0]]:1;
+  $("catHint").textContent=selMonth>=0?MONTHS[selMonth]+" de 2027":"2027 inteiro";
+  $("catChart").innerHTML=keys.length?keys.map(function(k){
+    return '<div class="cat-row"><span class="name">'+esc(k)+'</span><span class="track"><i style="width:'+Math.max(3,cats[k]/max*100)+'%"></i></span><span class="val">'+money(cats[k])+'</span></div>';
+  }).join(""):'<div class="empty">Cadastre gastos para ver para onde o dinheiro está indo.</div>';
+}
+function renderGoals(d){
+  $("goalsList").innerHTML=d.goals.length?d.goals.map(function(g){
+    var pct=g.target>0?Math.min(100,(+g.saved||0)/g.target*100):0;
+    return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center"><b style="flex:1">'+esc(g.name)+'</b><span style="color:var(--muted);font-weight:700;font-size:13px">'+money(+g.saved||0)+" de "+money(+g.target||0)+" ("+pct.toFixed(0)+'%)</span><button type="button" class="icon-btn" data-del="goal:'+g.id+'" title="Excluir meta">🗑</button></div><div class="progress"><i style="width:'+pct+'%"></i></div><label style="font-size:12.5px;color:var(--muted);font-weight:700">Já guardado (R$) <input type="number" min="0" step="0.01" inputmode="decimal" value="'+(+g.saved||0)+'" data-goal-saved="'+g.id+'" style="width:130px;min-height:40px;display:inline-block;margin-left:6px"></label></div>';
+  }).join(""):'<div class="empty">Nenhuma meta ainda. Crie a primeira abaixo — reserva de emergência é um ótimo começo.</div>';
+}
+function renderInvestments(d){
+  var totals=[];for(var m=0;m<12;m++)totals.push(0);
+  var invested=0,final=0;
+  d.investments.forEach(function(inv){var p=invProjection(inv);invested+=p.invested;final+=p.final;p.series.forEach(function(v,i){totals[i]+=v})});
+  var max=Math.max.apply(null,totals.concat([1]));
+  $("invChart").innerHTML=totals.map(function(v,i){
+    return '<div class="col"><div class="pair"><div class="bar inv" style="height:'+Math.max(2,v/max*100)+'%;width:min(22px,80%)" title="'+MONTHS[i]+" "+money(v)+'"></div></div><label>'+MONTHS_S[i]+'</label></div>';
+  }).join("");
+  $("invSummary").innerHTML=d.investments.length?
+    '<div class="kv"><span>Total que sai do seu bolso</span><b>'+money(invested)+'</b></div><div class="kv"><span>Projeção em dezembro de 2027</span><b class="pos">'+money(final)+'</b></div><div class="kv" style="border:none"><span>Rendimento estimado</span><b class="pos">'+money(final-invested)+'</b></div><p style="color:var(--muted2);font-size:12px;margin:8px 0 0">Estimativa com juros compostos e a rentabilidade que você informou. Não é garantia de rendimento.</p>'
+    :'<div class="empty">Cadastre um investimento acima para ver a projeção até dezembro de 2027.</div>';
+  $("invList").innerHTML=d.investments.length?d.investments.map(function(inv){
+    var p=invProjection(inv);
+    return '<div class="item"><div class="info"><b>'+esc(inv.name)+'</b><small>'+esc(inv.type)+" · a partir de "+MONTHS_S[inv.start]+" · aporte "+money(+inv.monthly||0)+"/mês · "+String(inv.rate).replace(".",",")+'% ao mês</small></div><span class="amt pos">'+money(p.final)+'</span><button type="button" class="icon-btn" data-del="inv:'+inv.id+'" title="Excluir">🗑</button></div>';
+  }).join(""):'<div class="empty">Nenhum investimento cadastrado.</div>';
+}
+document.addEventListener("click",function(e){
+  var del=e.target.closest("[data-del]");
+  if(del){
+    var parts=del.getAttribute("data-del").split(":"),kind=parts[0],id=parts[1],d=loadData();
+    var map={inc:"incomes",exp:"expenses",inv:"investments",goal:"goals"};
+    d[map[kind]]=d[map[kind]].filter(function(x){return x.id!==id});saveData(d);renderApp();toast("Excluído.");return;
+  }
+  var tp=e.target.closest("[data-toggle-paid]");
+  if(tp){var d2=loadData();d2.expenses.forEach(function(x){if(x.id===tp.getAttribute("data-toggle-paid"))x.paid=!x.paid});saveData(d2);renderApp()}
+});
+document.addEventListener("change",function(e){
+  var g=e.target.closest("[data-goal-saved]");if(!g)return;
+  var d=loadData();d.goals.forEach(function(x){if(x.id===g.getAttribute("data-goal-saved"))x.saved=Math.max(0,+g.value||0)});saveData(d);renderApp();toast("Meta atualizada!");
+});
+$("incomeForm").addEventListener("submit",function(e){e.preventDefault();var d=loadData();
+  d.incomes.push({id:uid(),desc:$("incDesc").value.trim(),amount:+$("incAmount").value,cat:$("incCat").value,month:+$("incMonth").value,recurring:$("incRecurring").checked});
+  saveData(d);e.target.reset();$("incMonth").value=String(Math.max(0,selMonth));renderApp();toast("Renda adicionada!")});
+$("expenseForm").addEventListener("submit",function(e){e.preventDefault();var d=loadData();
+  d.expenses.push({id:uid(),desc:$("expDesc").value.trim(),amount:+$("expAmount").value,cat:$("expCat").value,pay:$("expPay").value,month:+$("expMonth").value,recurring:$("expRecurring").checked,paid:$("expPaid").checked});
+  saveData(d);e.target.reset();$("expMonth").value=String(Math.max(0,selMonth));$("expPaid").checked=true;renderApp();toast("Gasto adicionado!")});
+$("invForm").addEventListener("submit",function(e){e.preventDefault();var d=loadData();
+  d.investments.push({id:uid(),name:$("invName").value.trim(),type:$("invType").value,start:+$("invStart").value,initial:+$("invInitial").value||0,monthly:+$("invMonthly").value||0,rate:+$("invRate").value||0});
+  saveData(d);e.target.reset();$("invStart").value=String(Math.max(0,selMonth));renderApp();toast("Investimento adicionado! Veja a projeção.")});
+$("goalForm").addEventListener("submit",function(e){e.preventDefault();var d=loadData();
+  d.goals.push({id:uid(),name:$("goalName").value.trim(),target:+$("goalTarget").value,saved:+$("goalSaved").value||0});
+  saveData(d);e.target.reset();renderApp();toast("Meta criada! Bora bater ela.")});
+$("saveSettingsBtn").addEventListener("click",function(){var d=loadData();d.settings.name=$("setName").value.trim();d.settings.whats=normPhone($("setWhats").value);saveData(d);renderApp();toast("Ajustes salvos!")});
+function buyerLogout(){activation=null;previewMode=false;try{localStorage.removeItem("cf27v_activation_v2")}catch(e){}toast("Você saiu. Seus dados continuam salvos neste aparelho.");showView("sales")}
+$("deactivateBtn").addEventListener("click",buyerLogout);
+$("buyerLogoutBtn").addEventListener("click",buyerLogout);
+$("backAdmBtn").addEventListener("click",function(){previewMode=false;showView("admin")});
+$("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({app:"controle-financeiro-2027",exportedAt:new Date().toISOString(),data:loadData()},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-controle-financeiro-2027.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Backup baixado. Guarde esse arquivo!");
+});
+$("importFile").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var obj=JSON.parse(r.result);var d=obj.data||obj;if(!d||!Array.isArray(d.incomes)||!Array.isArray(d.expenses))throw new Error("formato");saveData(d);renderApp();$("backupMsg").innerHTML='<div class="notice ok">Backup restaurado com sucesso!</div>'}catch(err){$("backupMsg").innerHTML='<div class="notice err">Esse arquivo não é um backup válido do Controle Financeiro 2027.</div>'}};
+  r.readAsText(f);e.target.value="";
+});
+function openWhats(text){var d=loadData();window.open(waLink(d.settings.whats||"",text),"_blank")}
+$("waMonthBtn").addEventListener("click",function(){var d=loadData(),m=selMonth>=0?selMonth:Math.max(0,Math.min(11,now.getMonth())),t=monthTotals(d,m);
+  openWhats("💰 Meu resumo de "+MONTHS[m]+" de 2027\nRendas: "+money(t.inc)+"\nGastos: "+money(t.out)+"\nSaldo: "+money(t.saldo)+(t.pending?"\nA pagar: "+money(t.pending):""))});
+$("waPendingBtn").addEventListener("click",function(){var d=loadData(),lines=[];
+  d.expenses.filter(function(x){return !x.paid}).forEach(function(x){lines.push("• "+x.desc+" — "+money(+x.amount||0)+" ("+MONTHS_S[x.month]+(x.recurring?", todo mês":"")+")")});
+  openWhats(lines.length?"🧾 Contas pendentes:\n"+lines.join("\n"):"🧾 Nenhuma conta pendente. Tudo pago! 🎉")});
+$("waYearBtn").addEventListener("click",function(){var d=loadData(),inc=0,out=0;
+  for(var m=0;m<12;m++){var t=monthTotals(d,m);inc+=t.inc;out+=t.out}
+  var inv=0;d.investments.forEach(function(x){inv+=invProjection(x).final});
+  openWhats("📊 Meu 2027 no Controle Financeiro\nRendas do ano: "+money(inc)+"\nGastos do ano: "+money(out)+"\nSaldo do ano: "+money(inc-out)+"\nInvestimentos (projeção dez/2027): "+money(inv))});
+
+/* ---------- painel ADM (login real no servidor, sem senha na página) ---------- */
+var admLogged=false;
+function renderAdminGate(){
+  $("admLoginPanel").style.display=admLogged?"none":"";
+  $("admContent").style.display=admLogged?"":"none";
+  if(admLogged){fillAdmin();return}
+  /* Sem sessão válida, #adm mostra só o login. Sessão guardada é conferida no servidor. */
+  validateSession().then(function(sess){
+    if(sess){admLogged=true;$("admLoginPanel").style.display="none";$("admContent").style.display="";fillAdmin()}
+  });
+}
+$("admLoginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("admEmail").value.trim().toLowerCase(),pass=$("admPass").value,btn=$("admLoginBtn");
+  if(email!==OWNER_EMAIL){$("admLoginMsg").innerHTML='<div class="notice err">Só a conta do dono entra neste painel.</div>';return}
+  btn.disabled=true;$("admLoginMsg").innerHTML='<div class="notice info">Entrando…</div>';
+  fetch(SB_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbHeaders(),
+    body:JSON.stringify({email:email,password:pass})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||!d.access_token)throw new Error("login");return d})})
+    .then(function(d){
+      if(!d.user||String(d.user.email||"").toLowerCase()!==OWNER_EMAIL)throw new Error("dono");
+      setSession(sessionFrom(d));$("admPass").value="";
+      return validateSession();
+    })
+    .then(function(sess){
+      btn.disabled=false;
+      if(!sess)throw new Error("sessao");
+      admLogged=true;$("admLoginMsg").innerHTML="";renderAdminGate();toast("Bem-vindo ao painel!");
+    })
+    .catch(function(){btn.disabled=false;setSession(null);admLogged=false;
+      $("admLoginMsg").innerHTML='<div class="notice err">Não entrou. Confira a senha da conta do dono e a internet, e tente de novo.</div>';});
+});
+function fillAdmin(){
+  $("admPixKey").value=localCfg.pix||cfg.pix||"";
+  $("admPixName").value=localCfg.nome||cfg.nome||"";
+  $("admCity").value=localCfg.cidade||cfg.cidade||"";
+  $("admWhats").value=localCfg.whats||cfg.whats||"11999099102";
+  $("admInsta").value=localCfg.insta||cfg.insta||"";
+  $("admTiktok").value=localCfg.tiktok||cfg.tiktok||"";
+  renderServerCodes();
+}
+$("viewAsBuyerBtn").addEventListener("click",function(){previewMode=true;showView("app")});
+$("admSaveBtn").addEventListener("click",function(){
+  if(!admLogged)return;
+  localCfg={pix:$("admPixKey").value.trim(),nome:$("admPixName").value.trim(),cidade:$("admCity").value.trim()||"Carapicuiba",
+    whats:normPhone($("admWhats").value)||"11999099102",insta:$("admInsta").value.trim().replace(/^@/,""),tiktok:$("admTiktok").value.trim().replace(/^@/,"")};
+  save("cf27v_config",localCfg);
+  cfg=Object.assign({},cfg,localCfg);
+  renderContacts();
+  $("admSaveMsg").innerHTML='<div class="notice ok">Cadastro salvo neste aparelho. Agora gere o <b>link da loja</b> abaixo e divulgue esse link — é ele que mostra seu Pix aos compradores.</div>';
+  toast("Cadastro do ADM salvo!");
+});
+$("admGenLinkBtn").addEventListener("click",function(){
+  if(!admLogged)return;
+  var c={pix:$("admPixKey").value.trim(),nome:$("admPixName").value.trim(),cidade:$("admCity").value.trim(),
+    whats:normPhone($("admWhats").value),insta:$("admInsta").value.trim().replace(/^@/,""),tiktok:$("admTiktok").value.trim().replace(/^@/,"")};
+  if(!c.pix){$("admLinkOut").innerHTML='<div class="notice err">Cadastre sua chave Pix primeiro (passo 1) e salve.</div>';return}
+  var qs=new URLSearchParams();
+  qs.set("pix",c.pix);if(c.nome)qs.set("nome",c.nome);if(c.cidade)qs.set("cidade",c.cidade);
+  if(c.whats)qs.set("whats",c.whats);if(c.insta)qs.set("insta",c.insta);if(c.tiktok)qs.set("tiktok",c.tiktok);
+  var base=$("admBaseLink").value.trim();
+  var full=base?(base+(base.indexOf("?")>=0?"&":"?")+qs.toString()):("?"+qs.toString());
+  $("admLinkOut").innerHTML='<div class="field"><label>Seu link da loja '+(base?"":"(acrescente ao final do link público da página)")+'</label><textarea readonly id="storeLink" style="min-height:90px">'+esc(full)+'</textarea></div>'
+    +'<button class="btn btn-green" type="button" id="copyStoreLink" style="width:100%">📋 Copiar link da loja</button>'
+    +'<p style="color:var(--muted);font-size:13px;line-height:1.55;margin:12px 0 0">Divulgue <b>esse</b> link na bio do TikTok e do Instagram e nas mensagens de WhatsApp. Quem abrir vê a página de vendas com seu Pix de R$ 14,97 e seus contatos.</p>';
+  $("copyStoreLink").addEventListener("click",function(){copyText(full,"Link da loja copiado! Divulgue esse.")});
+});
+function codesErrorHtml(err){
+  if(err&&(err.status===404||(err.data&&(err.data.code==="PGRST205"||err.data.code==="42P01"))))
+    return '<div class="notice err">A tabela de códigos ainda não existe no servidor, então nada foi gerado nem liberado. Rode o SQL de códigos no Supabase e tente de novo.</div>';
+  if(err&&(err.status===401||err.status===403))
+    return '<div class="notice err">Sessão sem permissão no servidor. Saia do painel, entre de novo com a conta do dono e tente outra vez. Nada foi gerado.</div>';
+  return '<div class="notice err">Não consegui falar com o servidor de códigos agora. Nada foi gerado nem liberado — tente de novo com internet.</div>';
+}
+function renderServerCodes(){
+  if(!admLogged)return;
+  $("salesList").innerHTML='<div class="empty">Carregando códigos do servidor…</div>';
+  codesRequest("GET","?produto=eq."+encodeURIComponent(PRODUTO)+"&select=id,codigo,nome,ativo,expira_em,criado_em&order=criado_em.desc")
+    .then(function(rows){
+      rows=Array.isArray(rows)?rows:[];
+      var ativos=rows.filter(function(r){return r.ativo}).length;
+      $("salesList").innerHTML=rows.length?rows.map(function(r){
+        return '<div class="item"><div class="info"><b>'+esc(r.nome||"Comprador")+(r.ativo?"":" (revogado)")+'</b><small>'+esc(r.codigo)+" · "+new Date(r.criado_em).toLocaleDateString("pt-BR")+'</small></div>'
+          +'<button type="button" class="btn btn-ghost" data-toggle-code="'+esc(r.id)+'" data-ativo="'+(r.ativo?"1":"0")+'">'+(r.ativo?"Revogar":"Reativar")+'</button>'
+          +'<button type="button" class="icon-btn" data-del-code="'+esc(r.id)+'" title="Excluir código">🗑</button></div>';
+      }).join(""):'<div class="empty">Nenhum código no servidor ainda. Quando gerar o primeiro, ele aparece aqui.</div>';
+      $("salesTotal").textContent=money(ativos*PRICE)+" ("+ativos+(ativos===1?" código ativo)":" códigos ativos)");
+      document.querySelectorAll("[data-toggle-code]").forEach(function(b){b.addEventListener("click",function(){
+        b.disabled=true;
+        codesRequest("PATCH","?id=eq."+encodeURIComponent(b.getAttribute("data-toggle-code"))+"&produto=eq."+encodeURIComponent(PRODUTO),
+          {ativo:b.getAttribute("data-ativo")!=="1"})
+          .then(function(){toast("Código atualizado no servidor.");renderServerCodes()})
+          .catch(function(err){b.disabled=false;$("salesList").insertAdjacentHTML("afterbegin",codesErrorHtml(err))});
+      })});
+      document.querySelectorAll("[data-del-code]").forEach(function(b){b.addEventListener("click",function(){
+        b.disabled=true;
+        codesRequest("DELETE","?id=eq."+encodeURIComponent(b.getAttribute("data-del-code"))+"&produto=eq."+encodeURIComponent(PRODUTO))
+          .then(function(){toast("Código excluído do servidor.");renderServerCodes()})
+          .catch(function(err){b.disabled=false;$("salesList").insertAdjacentHTML("afterbegin",codesErrorHtml(err))});
+      })});
+    })
+    .catch(function(err){$("salesList").innerHTML=codesErrorHtml(err);$("salesTotal").textContent="—"});
+}
+$("genCodeBtn").addEventListener("click",function(){
+  if(!admLogged)return;
+  var name=$("buyerName").value.trim(),phone=normPhone($("buyerPhone").value),btn=$("genCodeBtn");
+  if(!name||phone.length<10){$("codeOut").innerHTML='<div class="notice err" style="margin-top:14px">Preencha o nome e o telefone (com DDD) do comprador para identificar o código.</div>';return}
+  btn.disabled=true;$("codeOut").innerHTML='<div class="notice info" style="margin-top:14px">Gerando e gravando o código no servidor…</div>';
+  var code=randomCode();
+  codesRequest("POST","",{produto:PRODUTO,codigo:code,nome:name+" · "+phone,ativo:true,expira_em:null})
+    .then(function(rows){
+      btn.disabled=false;
+      var saved=Array.isArray(rows)&&rows[0]?rows[0].codigo:code;
+      var msg="Oi, "+name.split(" ")[0]+"! Pagamento confirmado, obrigado! 🎉\nSeu código de ativação do Controle Financeiro 2027 é: "+saved+"\n\nPara ativar: abra o link da loja, toque em “Já comprei” e digite seu nome ("+name+"), seu telefone ("+phone+") e o código acima. O aplicativo libera na hora neste aparelho.\n\nPrimeiro passo dentro do app: cadastre suas rendas e gastos do mês. Qualquer dúvida, me chama aqui!";
+      $("codeOut").innerHTML='<div class="code-big">'+esc(saved)+'</div>'
+        +'<div class="field"><label>Mensagem pronta de entrega</label><textarea readonly id="deliveryMsg" style="min-height:150px">'+esc(msg)+'</textarea></div>'
+        +'<div class="two"><button class="btn" type="button" id="copyDelivery">📋 Copiar mensagem</button>'
+        +'<a class="btn btn-green" target="_blank" rel="noopener" href="'+waLink(phone,msg)+'">💬 Enviar no WhatsApp dele</a></div>';
+      $("copyDelivery").addEventListener("click",function(){copyText(msg,"Mensagem de entrega copiada!")});
+      toast("Código gravado no servidor para "+name.split(" ")[0]+"!");
+      renderServerCodes();
+    })
+    .catch(function(err){btn.disabled=false;$("codeOut").innerHTML='<div style="margin-top:14px">'+codesErrorHtml(err)+'</div>'});
+});
+$("admLogoutBtn").addEventListener("click",function(){
+  var sess=getSession();
+  if(sess&&sess.access_token)fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:sbHeaders(sess.access_token)}).catch(function(){});
+  setSession(null);admLogged=false;previewMode=false;
+  $("admPass").value="";$("codeOut").innerHTML="";$("salesList").innerHTML="";$("admLinkOut").innerHTML="";
+  renderAdminGate();toast("Você saiu do painel ADM.");
+});
+
+/* ---------- início ---------- */
+renderContacts();
+if(location.hash==="#adm")showView("admin");
+else showView(activation?"app":"sales");
+window.addEventListener("hashchange",function(){if(location.hash==="#adm")showView("admin")});
+if(activation&&activation.code){
+  validateCodeOnServer(activation.code).then(function(ok){
+    if(!ok){activation=null;try{localStorage.removeItem("cf27v_activation_v2")}catch(e){}
+      toast("Seu código não está mais ativo. Chame o vendedor no WhatsApp (11) 99909-9102.");showView("sales")}
+  }).catch(function(){/* sem rede: mantém o acesso já ativado e os dados locais; ativação nova continua exigindo o servidor */});
+}
+})();
+</script>
+</body>
+</html>
